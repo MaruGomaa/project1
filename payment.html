@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Payment</title>
+ <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+
+
+
+
+<body class="container">
+  <header>
+  <h1 id="logo">Funding with me</h1>
+  <nav>
+    <a class="ghost" href="login.html">Login</a>
+    <a class="ghost" href="register.html">Register</a>
+    <a class="ghost" href="campaign.html">Create Campaign</a>
+    <a class="ghost" href="history.html">My History</a>
+    <a class="ghost" href="index.html">Campaigns</a>
+    <!-- <a class="ghost" href="home.html">Home</a> -->
+    <a class="ghost" id="adminLink" href="admin.html" style="display:none">Admin Dashboard</a>
+  </nav>
+</header>
+
+<h1> Payment </h1>
+<form id="payForm" class="form card" novalidate>
+  <label>Name the card holder</label>
+  <input id="cardName" required>
+
+  <label>Card number</label>
+  <input id="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456" required>
+
+  <div class="row" style="gap:8px">
+    <div style="flex:1">
+      <label> End date  (MM/YY)</label>
+      <input id="exp" placeholder="08/27" required>
+    </div>
+    <div style="flex:1">
+      <label>CVV</label>
+      <input id="cvv" inputmode="numeric" placeholder="123" required>
+    </div>
+  </div>
+
+  <label>Email for communication</label>
+  <input id="email" type="email" required>
+
+  <div class="row">
+    <input id="accept" type="checkbox" required> <span class="small">Agree to the terms</span>
+  </div>
+
+  <button style="margin-top:10px"> Pay Now </button>
+  <div id="payMsg" class="small"></div>
+</form>
+
+
+
+<footer>
+  © 2025 Crowdfund Platform By Marwa Gomaa
+   <div class="social">
+      <a href="https://ar-ar.facebook.com/"><img src="images/d.png" height="30" width="30" alt="Facebook" /></a>
+      <a href="https://twitter.com/?lang=ar"><img src="images/f.png" height="30" width="30" alt="Twitter" /></a>
+      <a href="https://www.youtube.com/"><img src="images/g.png" height="30" width="30" alt="YouTube" /></a>
+      <a href="https://www.google.com.eg/"><img src="images/h.png" height="30" width="30" alt="Google" /></a>
+      <a href="https://www.instagram.com/"><img src="images/m.png" height="30" width="30"alt="Instagram" /></a>
+    </div>
+  </div> 
+</footer>
+
+
+<script>
+const form = document.getElementById('payForm');
+function onlyDigits(s){ return s.replace(/\D+/g,''); }
+
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = cardName.value.trim();
+  const num = onlyDigits(cardNumber.value);
+  const expVal = exp.value.trim();
+  const cvvVal = onlyDigits(cvv.value);
+  const mail = email.value.trim();
+
+  const errs = [];
+  if(!name) errs.push('inter name please');
+  if(num.length<16) errs.push(' Invalid card number  ');
+  if(!/^\d{2}\/\d{2}$/.test(expVal)) errs.push('The ending formula must be As MM/YY');
+  if(cvvVal.length<3) errs.push('Invalid  CVV  ');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) errs.push(' Invalid E-mail ');
+  if(!accept.checked) errs.push(' Terms must be accepted  ');
+
+  if(errs.length){ payMsg.textContent = errs.join(' • '); payMsg.style.color='#b91c1c'; return; }
+
+  alert('   Payment completed successfully   ');
+  payMsg.textContent = ' Data verified ';
+  payMsg.style.color = '#111';
+});
+</script>
+</body>
+</html>
